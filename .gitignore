@@ -1,0 +1,7 @@
+# URL de la carpeta de Drive — local por privacidad, NO se sube
+drive-folder.txt
+
+# copias temporales de planillas
+/tmp/
+*.xlsx
+kinelab_sync/

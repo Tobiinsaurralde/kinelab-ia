@@ -41,6 +41,9 @@ Las planillas son Google Sheets compartidas. Para leerlas bajás una COPIA:
 
 Esto baja una copia a `/tmp`. **Nunca modificás el original por accidente.**
 
+## La carpeta de Drive (todas las planillas de una)
+Todas las planillas viven en una carpeta compartida de Google Drive. En vez de cargar alumno por alumno, está el comando **`/sincronizar-alumnos`**: lee la carpeta entera, lista todos los alumnos y los carga en `alumnos.md` automáticamente. La URL de la carpeta se guarda local en `drive-folder.txt` (no se sube al repo, por privacidad). Necesita **gdown** (`python3 -m pip install --user gdown`). Esto anda porque la carpeta está compartida por link — sin login ni MCP.
+
 ## Cómo escribir el resultado
 - **Modo asistido (default):** mostrá el bloque como tabla lista para que el kine lo copie y pegue en la tab "Datos de las sesiones".
 - **Modo completo:** si hay un MCP de Google Sheets configurado Y el kine confirma, escribí el bloque directo en la tab "Datos de las sesiones".
