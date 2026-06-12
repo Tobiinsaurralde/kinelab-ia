@@ -5,3 +5,9 @@ drive-folder.txt
 /tmp/
 *.xlsx
 kinelab_sync/
+
+# secretos del modo escritura — NUNCA subir
+service-account.json
+credentials.json
+token.json
+.venv/
