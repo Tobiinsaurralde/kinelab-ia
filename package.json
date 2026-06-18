@@ -1,0 +1,14 @@
+{
+  "name": "kinelab-comprobantes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bridge de WhatsApp para bajar los comprobantes de pago que llegan al grupo de Kinelab",
+  "main": "whatsapp_fetch.js",
+  "scripts": {
+    "comprobantes": "node whatsapp_fetch.js"
+  },
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.23.0"
+  }
+}
