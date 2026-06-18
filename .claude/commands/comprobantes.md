@@ -16,30 +16,31 @@ Registrá los comprobantes de pago de Mercado Pago que los empleados mandaron al
    - Si dice `0 comprobante(s) nuevo(s)`, avisá que no llegó nada nuevo y terminá.
 
 3. **Leé los pendientes:** abrí `comprobantes/index.json` y tomá las entradas con `"procesado": false`. Para cada una, **abrí la imagen** (`comprobantes/<archivo>`) y sacá:
-   - **Fecha del pago** (la del comprobante, no la del mensaje).
+   - **Fecha del pago** (la del comprobante, con la hora si está — no la del mensaje).
+   - **De**: el nombre que figura como quien paga/transfiere ("De").
+   - **Para**: el nombre que figura como quien recibe ("Para").
    - **Monto.**
-   - **Medio** (transferencia, dinero en cuenta, débito, etc.).
-   - **N° de operación / referencia.**
-   - **Nombre** que figura en el comprobante (quién pagó / titular).
+   - **Motivo** (lo que dice el comprobante, ej. "Varios").
+   - **N° de operación** (el "Número de operación de Mercado Pago").
 
 4. **Cruzá y FRENÁ donde corresponda** — mostralo, no lo resuelvas solo:
    - **Monto ilegible o dudoso** → preguntá, no lo inventes.
    - **Posible duplicado**: mismo N° de operación que uno ya en `index.json` (procesado) o que repetís en esta misma tanda → avisá antes de escribir.
-   - **El remitente de WhatsApp no coincide** con el nombre del comprobante → mostralo (puede ser que reenvió el de otro).
    - **No parece un comprobante de pago** (foto cualquiera, captura de otra cosa) → marcalo aparte, no lo anotes.
+   - Si **De o Para quedan ilegibles** → mostralo y preguntá, no inventes el nombre.
 
 5. **Proponé la tabla** — una fila por comprobante, lista para revisar:
 
-   | Fecha del pago | Empleado | Monto | Medio | N° de operación | Nota |
-   |---|---|---|---|---|---|
+   | Fecha del pago | De | Para | Monto | Motivo | N° de operación | Enviado por |
+   |---|---|---|---|---|---|---|
 
-   Marcá con ⚠️ las filas con alguna duda del punto 4. Esperá el OK del kine (puede corregir montos/nombres antes de confirmar).
+   ("Enviado por" = el `remitente` del WhatsApp, de `index.json`.) Marcá con ⚠️ las filas con alguna duda del punto 4. Esperá el OK del kine (puede corregir montos/nombres antes de confirmar).
 
 6. **Tras la confirmación, escribí** (agregá la fecha de hoy como "Registrado"):
    ```
    python3 comprobantes_write.py '<filas json>'
    ```
-   Cada fila = `[fecha_pago, empleado, monto, medio, nro_operacion, registrado, nota]`.
+   Cada fila = `[fecha_pago, de, para, monto, motivo, nro_operacion, enviado_por, registrado]`.
 
 7. **Marcá como procesados:** poné `"procesado": true` en `comprobantes/index.json` a las entradas que se escribieron (así no se repiten la próxima vez). No marques las que quedaron en duda sin escribir.
 

@@ -5,8 +5,8 @@ Uso:
   python3 comprobantes_write.py '<filas en JSON>'
 
 donde <filas en JSON> es una lista de filas, cada fila =
-  [fecha_pago, empleado, monto, medio, nro_operacion, registrado, nota]
-Ej:  python3 comprobantes_write.py '[["15 jun 2026","Lucia","45000","Transferencia","123456789","18 jun 2026",""]]'
+  [fecha_pago, de, para, monto, motivo, nro_operacion, enviado_por, registrado]
+Ej:  python3 comprobantes_write.py '[["13 jun 2026 23:09","Tobias Agustin Insaurralde","Mariano Billordo","600","Varios","164044683540","Mariano","18 jun 2026"]]'
 
 El ID de la planilla se lee de comprobantes-sheet.txt (local, NO se sube al repo).
 Escribe en la tab "Comprobantes" (la crea con encabezados si no existe).
@@ -18,7 +18,7 @@ import gspread
 KEY = "service-account.json"
 SHEET_FILE = "comprobantes-sheet.txt"
 TAB = "Comprobantes"
-HEADER = ["Fecha del pago", "Empleado", "Monto", "Medio", "N° de operación", "Registrado", "Nota"]
+HEADER = ["Fecha del pago", "De", "Para", "Monto", "Motivo", "N° de operación", "Enviado por", "Registrado"]
 
 def main():
     if not os.path.exists(KEY):
