@@ -12,10 +12,13 @@ credentials.json
 token.json
 .venv/
 
-# comprobantes por WhatsApp — NUNCA subir (sesión, imágenes de pagos, config local)
+# comprobantes — NUNCA subir (sesión, imágenes de pagos, config local)
 node_modules/
 .wwebjs_auth/
 .wwebjs_cache/
 comprobantes/
 whatsapp-group.txt
 comprobantes-sheet.txt
+# comprobantes por Telegram (vía elegida)
+telegram-bot.txt
+telegram-group.txt

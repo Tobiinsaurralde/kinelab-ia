@@ -10,7 +10,7 @@ Ej:  python3 comprobantes_write.py '[["13 jun 2026 23:09","Tobias Agustin Insaur
 
 El ID de la planilla se lee de comprobantes-sheet.txt (local, NO se sube al repo).
 Escribe en la tab "Comprobantes" (la crea con encabezados si no existe).
-Requiere service-account.json (el mismo del modo escritura). Ver WHATSAPP-SETUP.md / WRITE-SETUP.md.
+Requiere service-account.json (el mismo del modo escritura). Ver TELEGRAM-SETUP.md / WRITE-SETUP.md.
 """
 import sys, json, os
 import gspread
@@ -25,7 +25,7 @@ def main():
         print(f"ERROR: falta {KEY} (modo escritura no configurado). Ver WRITE-SETUP.md.")
         sys.exit(2)
     if not os.path.exists(SHEET_FILE):
-        print(f"ERROR: falta {SHEET_FILE} con el ID de la planilla de comprobantes. Ver WHATSAPP-SETUP.md.")
+        print(f"ERROR: falta {SHEET_FILE} con el ID de la planilla de comprobantes. Ver TELEGRAM-SETUP.md.")
         sys.exit(2)
     if len(sys.argv) < 2:
         print("ERROR: uso: python3 comprobantes_write.py '<filas json>'")
